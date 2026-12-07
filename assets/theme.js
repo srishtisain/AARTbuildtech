@@ -63,7 +63,7 @@
     var orig=Array.prototype.slice.call(t.children),m=t.parentElement,add=function(){orig.forEach(function(c){var k=c.cloneNode(true);k.setAttribute('aria-hidden','true');t.appendChild(k)})};
     // repeat the set until one half of the track is wider than the visible strip, then double it so the -50% loop never shows a gap
     var reps=1,one=t.scrollWidth||1;while(one*reps<(m.offsetWidth||innerWidth)+one&&reps<8){add();reps++}
-    var n=t.children.length;for(var i=0;i<n;i++){var k=t.children[i].cloneNode(true);k.setAttribute('aria-hidden','true');t.appendChild(k)}
+    var cnt=t.children.length;for(var i=0;i<cnt;i++){var k=t.children[i].cloneNode(true);k.setAttribute('aria-hidden','true');t.appendChild(k)}
     t.style.animationDuration=(46*reps)+'s'}
   // touch screens: highlight the brand card / director nearest the middle of the screen, like desktop hover
   if(window.matchMedia&&matchMedia('(hover:none)').matches&&'IntersectionObserver' in window){
