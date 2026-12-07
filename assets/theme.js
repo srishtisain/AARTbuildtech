@@ -65,6 +65,11 @@
     var reps=1,one=t.scrollWidth||1;while(one*reps<(m.offsetWidth||innerWidth)+one&&reps<8){add();reps++}
     var n=t.children.length;for(var i=0;i<n;i++){var k=t.children[i].cloneNode(true);k.setAttribute('aria-hidden','true');t.appendChild(k)}
     t.style.animationDuration=(46*reps)+'s'}
+  // touch screens: highlight the brand card / director nearest the middle of the screen, like desktop hover
+  if(window.matchMedia&&matchMedia('(hover:none)').matches&&'IntersectionObserver' in window){
+    var act=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('is-active',e.isIntersecting)})},{rootMargin:'-42% 0px -42% 0px'});
+    document.querySelectorAll('.home .brand-grid article,.home .director').forEach(function(el){act.observe(el)});
+  }
   // director modals
   document.querySelectorAll('[data-dir]').forEach(function(btn){btn.addEventListener('click',function(){var d=document.getElementById(btn.dataset.dir);if(d&&d.showModal)d.showModal()})});
   document.querySelectorAll('.dmodal').forEach(function(d){

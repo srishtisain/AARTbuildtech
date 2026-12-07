@@ -589,22 +589,17 @@ html{scroll-behavior:smooth}
 @keyframes bgFadeUp{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
 @keyframes bgBarSweep{0%{width:0;left:0}50%{width:100%;left:0}100%{width:0;left:100%}}
 
-/* mobile: no yellow in "A Brand Built to Progress" (decorative block and tap/hover highlight) */
-@media(max-width:600px){
-  .home .brand::before{display:none}
-  .home .brand-grid article:hover,.home .brand-grid article.promise:hover{background:#1f1f1f!important;transform:none;box-shadow:none}
-  .home .brand-grid article:hover h4,.home .brand-grid article.promise:hover h4{color:#fff}
-  .home .brand-grid article:hover p,.home .brand-grid article.promise:hover p{color:#b8b8b8}
-  .home .brand-grid article:hover .n,.home .brand-grid article.promise:hover .n{color:var(--yellow);transform:none}
-  .home .brand-grid article:hover::before{width:0}
-}
+/* mobile: hide the decorative yellow block behind "A Brand Built to Progress" */
+@media(max-width:768px){.home .brand::before{display:none}}
 
-/* mobile: no yellow backgrounds in "A Brand Built to Progress" */
-@media(max-width:768px){
-  .home .brand::before{display:none}
-  .home .brand-grid article:hover,.home .brand-grid article.promise:hover,.home .brand-grid article.promise{background:#1f1f1f!important}
-  .home .brand-grid article:hover h4,.home .brand-grid article.promise:hover h4{color:#fff}
-  .home .brand-grid article:hover p,.home .brand-grid article.promise:hover p{color:#b8b8b8}
-  .home .brand-grid article:hover .n,.home .brand-grid article.promise:hover .n{color:var(--yellow)}
-  .home .brand-grid article:hover::before,.home .brand-grid article.promise:hover::before{background:var(--yellow)}
+/* touch screens: the card in the middle of the screen gets the same look as desktop hover (class set by theme.js) */
+.home .brand-grid article.is-active,.home .brand-grid article.promise.is-active{background:var(--yellow)!important;transform:translateY(-6px);box-shadow:0 18px 36px -14px rgba(0,0,0,.7);z-index:2}
+.home .brand-grid article.is-active h4,.home .brand-grid article.is-active .n,.home .brand-grid article.is-active p{color:var(--black)}
+.home .brand-grid article.is-active::before{background:var(--black);width:100%}
+.home .brand-grid article.is-active .n{transform:translateX(8px)}
+.home .brand-grid article.is-active h4{transform:translateY(-2px)}
+.home .director.is-active .photo img{transform:scale(1.05);filter:grayscale(.15)}
+@media(hover:none){
+  .home .director .photo::before{opacity:0;transform:translateX(36%)}
+  .home .director.is-active .photo::before{opacity:1;transform:none}
 }
