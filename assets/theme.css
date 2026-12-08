@@ -603,3 +603,8 @@ html{scroll-behavior:smooth}
   .home .director .photo::before{opacity:0;transform:translateX(36%)}
   .home .director.is-active .photo::before{opacity:1;transform:none}
 }
+
+/* "Built with Purpose": numbers and titles always on one line; title size follows the card width */
+.home .values article{container-type:inline-size}
+.home .values .num,.home .values h3{white-space:nowrap}
+.home .values h3{font-size:20px;font-size:clamp(15px,calc(100cqi / 13.4),28px);overflow:hidden;text-overflow:ellipsis}
