@@ -608,3 +608,6 @@ html{scroll-behavior:smooth}
 .home .values article{container-type:inline-size}
 .home .values .num,.home .values h3{white-space:nowrap}
 .home .values h3{font-size:20px;font-size:clamp(15px,calc(100cqi / 13.4),28px);line-height:1.25;padding-bottom:.08em;overflow:visible}
+
+/* home: every section (except the hero) has 75px top and bottom padding on all screen sizes */
+.home main > section:not(.hero){padding-top:75px!important;padding-bottom:75px!important}
