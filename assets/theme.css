@@ -607,4 +607,4 @@ html{scroll-behavior:smooth}
 /* "Built with Purpose": numbers and titles always on one line; title size follows the card width */
 .home .values article{container-type:inline-size}
 .home .values .num,.home .values h3{white-space:nowrap}
-.home .values h3{font-size:20px;font-size:clamp(15px,calc(100cqi / 13.4),28px);overflow:hidden;text-overflow:ellipsis}
+.home .values h3{font-size:20px;font-size:clamp(15px,calc(100cqi / 13.4),28px);line-height:1.25;padding-bottom:.08em;overflow:visible}
