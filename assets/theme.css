@@ -611,3 +611,6 @@ html{scroll-behavior:smooth}
 
 /* home: every section (except the hero) has 75px top and bottom padding on all screen sizes */
 .home main > section:not(.hero){padding-top:75px!important;padding-bottom:75px!important}
+
+/* stacked two-column sections (contact etc.): a % row gap isn't counted in the section height and pushed the form into the footer */
+@media(max-width:900px){.home .split{row-gap:0}}
