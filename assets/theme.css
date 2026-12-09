@@ -614,3 +614,7 @@ html{scroll-behavior:smooth}
 
 /* stacked two-column sections (contact etc.): a % row gap isn't counted in the section height and pushed the form into the footer */
 @media(max-width:900px){.home .split{row-gap:0}}
+
+/* small note shown after copying the footer phone number on computers */
+.copy-toast{position:fixed;left:50%;bottom:32px;z-index:9999;transform:translate(-50%,16px);opacity:0;background:var(--black);color:#fff;border-left:4px solid var(--yellow);padding:12px 20px;font:600 14px Inter,Arial,sans-serif;box-shadow:0 18px 36px -16px rgba(0,0,0,.6);transition:opacity .3s,transform .4s var(--ease);pointer-events:none}
+.copy-toast.on{opacity:1;transform:translate(-50%,0)}

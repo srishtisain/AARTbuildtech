@@ -80,6 +80,17 @@
       if(w){try{w.opener=null}catch(x){}e.preventDefault()}
     });
   });
+  // footer phone: phones open the dialer (tel:); computers copy the number and show a short note
+  document.querySelectorAll('footer a[href^="tel:"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var mobile=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(window.matchMedia&&matchMedia('(hover:none)').matches);
+      if(mobile)return;
+      var num=a.textContent.trim()||a.getAttribute('href').replace(/^tel:/,'');
+      var show=function(msg){var t=document.createElement('div');t.className='copy-toast';t.setAttribute('role','status');t.textContent=msg;document.body.appendChild(t);requestAnimationFrame(function(){t.classList.add('on')});setTimeout(function(){t.classList.remove('on');setTimeout(function(){t.remove()},400)},2600)};
+      if(navigator.clipboard&&window.isSecureContext){e.preventDefault();navigator.clipboard.writeText(num).then(function(){show('Number copied: '+num)},function(){show('Call us: '+num)})}
+      else{e.preventDefault();var ta=document.createElement('textarea');ta.value=num;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(x){}ta.remove();show(ok?'Number copied: '+num:'Call us: '+num)}
+    });
+  });
   // director modals
   document.querySelectorAll('[data-dir]').forEach(function(btn){btn.addEventListener('click',function(){var d=document.getElementById(btn.dataset.dir);if(d&&d.showModal)d.showModal()})});
   document.querySelectorAll('.dmodal').forEach(function(d){
