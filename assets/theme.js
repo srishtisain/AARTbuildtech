@@ -70,6 +70,16 @@
     var act=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('is-active',e.isIntersecting)})},{rootMargin:'-42% 0px -42% 0px'});
     document.querySelectorAll('.home .brand-grid article,.home .director').forEach(function(el){act.observe(el)});
   }
+  // footer email: on computers open Gmail compose (signed-in account) in a new tab; phones keep mailto, which opens the default mail app
+  document.querySelectorAll('footer a[href^="mailto:"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var mobile=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(window.matchMedia&&matchMedia('(hover:none)').matches);
+      if(mobile)return;
+      var to=a.getAttribute('href').replace(/^mailto:/,'').split('?')[0];
+      var w=window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to),'_blank');
+      if(w){try{w.opener=null}catch(x){}e.preventDefault()}
+    });
+  });
   // director modals
   document.querySelectorAll('[data-dir]').forEach(function(btn){btn.addEventListener('click',function(){var d=document.getElementById(btn.dataset.dir);if(d&&d.showModal)d.showModal()})});
   document.querySelectorAll('.dmodal').forEach(function(d){
